@@ -1,0 +1,35 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# results and build products
+/outputs/
+results*/
+/projects/
+/build/
+/dist/
+/build_out/
+*.opju
+*.log
+
+# measured data stays out of the repository; only the synthetic examples are tracked
+*.docx
+*.tif
+*.tiff
+*.csv
+raw*data/
+!examples/synthetic/**
+
+# secrets
+*.key
+*.pem
+integrity.sig
+.env
+
+# editors and OS
+.vscode/
+.idea/
+Thumbs.db

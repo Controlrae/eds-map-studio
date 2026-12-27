@@ -1,0 +1,40 @@
+# semeds 설정 파일. 여기 없는 항목은 semeds/config.py 의 기본값을 씁니다.
+# 실행 시 사용된 전체 설정은 결과 폴더의 config_used.yaml 로 저장됩니다.
+
+acquisition:
+  kv: 15.0              # 가속전압 (사용자 입력값. report 파일에는 없음)
+  detector: SE          # SE 또는 BSE
+  sample_description: ""   # 자유 입력. 예: "layered oxide cathode / PVDF / carbon black, top view"
+  expected_elements: [Ni, O, C, F]   # 시료에 있어야 하는 원소. 맵/정량 목록에 없으면 경고
+
+input:
+  level: auto           # auto | A | B
+  scalebar_um: 25.0     # scale bar 옆에 적힌 값 (자동으로 읽지 않음)
+  um_per_px: null       # 맵 pixel size 직접 지정 (Level A 는 필수)
+  map_order: [C, O, F, Ni]   # Level B: 문서 안 원소 맵 순서
+
+preprocess:
+  method: gaussian      # none | gaussian | bin  (주 분석에 쓰는 방법)
+  gaussian_sigma_px: 1.0
+  bin_factor: 2
+  sensitivity: true     # 나머지 두 방법으로도 계산해 비교표 출력
+
+quadrat:
+  sizes_um: [2, 4, 8, 16, 32]
+
+agglomerate:
+  elements: [C, F]
+  min_area_px: 4
+
+coloc:
+  pairs: [[C, F], [F, Ni], [C, Ni]]
+  n_shuffle: 200
+  block_px: 8
+
+# 샘플 정보: key = 파일 이름(확장자 제외) 또는 폴더 이름
+#   group : 비교 그룹 이름 (미입력 시 샘플 이름)
+#   wt_pct: Map Sum Spectrum 표를 직접 입력 (선택)
+# 예 (숫자는 형식을 보여 주기 위한 가상의 값):
+#   samples:
+#     "sample_1": {group: "A", wt_pct: {Ni: 50, O: 25, C: 20, F: 5}, wt_sigma: {Ni: 0.2, O: 0.1, C: 0.2, F: 0.1}}
+samples: {}

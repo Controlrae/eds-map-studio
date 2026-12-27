@@ -1,0 +1,21 @@
+# examples/synthetic 용 설정. 모든 입력은 make_demo_data.py 가 만든 합성(SYNTHETIC) 데이터입니다.
+acquisition:
+  kv: 15.0              # 합성 데이터라 의미는 없고, 전자 range 추정 문구에만 쓰입니다
+  detector: SE
+  sample_description: "SYNTHETIC demo data (not a measurement)"
+  expected_elements: [Ni, O, C, F]
+
+input:
+  level: A
+  um_per_px: 0.5        # Level A 는 pixel size 를 직접 지정해야 합니다
+
+quadrat:
+  sizes_um: [2, 4, 8, 16]
+
+samples:
+  syn_fine_1: {group: fine}
+  syn_fine_2: {group: fine}
+  syn_fine_3: {group: fine}
+  syn_clumped_1: {group: clumped}
+  syn_clumped_2: {group: clumped}
+  syn_clumped_3: {group: clumped}
